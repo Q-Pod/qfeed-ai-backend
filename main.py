@@ -2,12 +2,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from routers import stt,feedback,question, tts
 
-
 from exceptions.handlers import app_exception_handler, global_exception_handler
 from exceptions.exceptions import AppException
 from core.config import get_settings
 from core.logging import setup_logging, RequestLoggingMiddleware, get_logger
 from core.tracing import flush
+from core.otel import setup_otel
 from providers.embedding.sentence_transformer import get_embedding_provider
 from services.bad_case_checker import _get_kiwi
 
@@ -42,6 +42,7 @@ async def lifespan(app: FastAPI):
     logger.info("end of app")
 
 app = FastAPI(lifespan=lifespan)
+setup_otel(app)
 Instrumentator().instrument(app).expose(app)  # /metrics 엔드포인트 자동 생성
 app.add_middleware(RequestLoggingMiddleware)
 
