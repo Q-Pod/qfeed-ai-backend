@@ -33,7 +33,7 @@ class BadCaseChecker:
         self._kiwi = _get_kiwi()
         self._model = get_embedding_provider()
         # Lite 모델은 dependency를 통해 공용으로 재사용
-        self._llm = get_llm_provider("gemini_lite")
+        self._llm = get_llm_provider()
 
     def check_insufficient(self, answer: str) -> bool:
         """불충분 답변 체크 - 반복 패턴 및 의미 토큰 수 기반"""
