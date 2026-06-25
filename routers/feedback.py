@@ -19,7 +19,7 @@ async def request_feedback(request: FeedbackRequest,):
     update_user_id(str(request.user_id))
 
     attach_session_attributes(
-        session_id=str(request.session_id),
+        session_id=str(request.session_id) if request.session_id else None,
         user_id=str(request.user_id),
         interview_type=request.interview_type.value,
     )

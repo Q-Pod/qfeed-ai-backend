@@ -12,9 +12,8 @@ logger = get_logger(__name__)
 @log_execution_time(logger)
 async def speech_to_text(request: STTRequest) -> STTResponse:
     attach_session_attributes(
-        session_id=str(request.session_id),
+        session_id=str(request.session_id) if request.session_id else None,
         user_id=str(request.user_id),
-        interview_type=request.interview_type.value,
     )
 
     logger.info(f"STT request | user_id={request.user_id}, session_id={request.session_id}")

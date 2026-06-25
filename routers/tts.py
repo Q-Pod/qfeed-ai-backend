@@ -17,7 +17,6 @@ async def text_to_speech(request: TTSRequest) -> Response:
     attach_session_attributes(
         session_id=str(request.session_id),
         user_id=str(request.user_id),
-        interview_type=request.interview_type.value,
     )
 
     logger.info(f"TTS 요청 시작 | user_id={request.user_id}, session_id={request.session_id}")
