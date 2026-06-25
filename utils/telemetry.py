@@ -1,6 +1,4 @@
 from opentelemetry import trace
-from opentelemetry.trace import NonRecordingSpan
-
 
 def attach_session_attributes(
     session_id: str | None = None,
