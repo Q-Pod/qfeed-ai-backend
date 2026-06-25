@@ -3,6 +3,7 @@ from fastapi.responses import Response
 from schemas.tts import TTSRequest
 from services.tts_service import tts_transcribe
 from core.logging import get_logger, log_execution_time
+from utils.telemetry import attach_session_attributes
 import json
 
 router = APIRouter()
@@ -13,6 +14,12 @@ logger = get_logger(__name__)
 @log_execution_time(logger)
 async def text_to_speech(request: TTSRequest) -> Response:
     """TTS 엔드포인트 - 텍스트를 음성으로 변환"""
+    attach_session_attributes(
+        session_id=str(request.session_id),
+        user_id=str(request.user_id),
+        interview_type=request.interview_type.value,
+    )
+
     logger.info(f"TTS 요청 시작 | user_id={request.user_id}, session_id={request.session_id}")
 
     audio_data = await tts_transcribe(str(request.text))
